@@ -1,0 +1,18 @@
+{
+  services.openssh = {
+    enable = true;
+
+    ports = [ 22 ];
+
+    settings = {
+      AuthenticationMethods = "publickey";
+      PubkeyAuthentication = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "pidor" ];
+      X11Forwarding = false;
+    };
+    openFirewall = false;
+  };
+}

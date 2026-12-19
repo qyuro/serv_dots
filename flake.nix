@@ -1,0 +1,101 @@
+{
+  description = "4uall-serv config";
+
+  inputs = {
+    # Stable NixOS
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    # Unstable packages
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      # inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      nixvim,
+      home-manager,
+      ...
+    }@inputs:
+
+    let
+      system = "x86_64-linux";
+
+      # Stable package set
+      stable = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
+
+      # Unstable package set
+      unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+
+    in
+    {
+      nixosConfigurations."4uall-serv" = nixpkgs.lib.nixosSystem {
+        inherit system;
+
+        # Pass arguments to NixOS modules
+        specialArgs = {
+          inherit
+            inputs
+            system
+            stable
+            unstable
+            ;
+        };
+
+        modules = [
+          {
+            nixpkgs.config.allowUnfree = true;
+          }
+
+          ./4uall-serv/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.sharedModules = [
+              nixvim.homeModules.nixvim
+            ];
+
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+
+            home-manager.extraSpecialArgs = {
+              inherit
+                inputs
+                stable
+                unstable
+                system
+                ;
+            };
+
+            home-manager.users.pidor = import ./4uall-serv/modules/home/default.nix;
+            #{
+            #              imports = [./4uall-serv/modules/home/default.nix];
+            #	       home = {
+            #            username = "pidor";
+            #             homeDirectory = "/home/pidor";
+            #              stateVersion="26.11";
+            #              };
+            #              programs.home-manager.enable = true;
+            #            };
+          }
+        ];
+      };
+    };
+}
