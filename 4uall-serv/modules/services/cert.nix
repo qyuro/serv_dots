@@ -5,6 +5,7 @@ let
   email = "ur.qyuro@gmail.com";
 
   matrixDomain = "matrix.4uall.ru";
+  livekitDomain = "livekit.matrix.4uall.ru";
 
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
@@ -103,6 +104,7 @@ in
         --email ${email} \
         --domains ${domain} \
         --domains ${matrixDomain} \
+        --domains ${livekitDomain} \
         --force-cert-domains \
         --accept-tos \
         --tls \

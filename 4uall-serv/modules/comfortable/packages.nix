@@ -6,5 +6,6 @@
     btop
     htop
     ripgrep
+    jq
   ];
 }

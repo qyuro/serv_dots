@@ -50,6 +50,30 @@
         '';
       };
     };
+    virtualHosts."livekit.matrix.4uall.ru" = {
+      onlySSL = true;
+
+      sslCertificate = "/var/lib/nginx-certs/fullchain.pem";
+      sslCertificateKey = "/var/lib/nginx-certs/key.pem";
+
+      locations."~ ^/(sfu/get|healthz|get_token)" = {
+        proxyPass = "http://127.0.0.1:8080";
+
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_read_timeout 30s;
+        '';
+      };
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:7880";
+        proxyWebsockets = true;
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_read_timeout 3600s;
+          proxy_send_timeout 3600s;
+        '';
+      };
+    };
   };
 
   # Порт 80 не нужен.
