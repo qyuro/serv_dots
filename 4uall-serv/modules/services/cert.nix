@@ -4,6 +4,8 @@ let
   domain = "4uall.ru";
   email = "ur.qyuro@gmail.com";
 
+  matrixDomain = "matrix.4uall.ru";
+
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
 
@@ -100,6 +102,8 @@ in
         --path ${legoDir} \
         --email ${email} \
         --domains ${domain} \
+        --domains ${matrixDomain} \
+        --force-cert-domains \
         --accept-tos \
         --tls \
         --pre-hook ${preHook} \

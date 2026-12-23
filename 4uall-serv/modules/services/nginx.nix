@@ -34,11 +34,26 @@
         '';
       };
     };
+    virtualHosts."matrix.4uall.ru" = {
+      onlySSL = true;
+      sslCertificate = "/var/lib/nginx-certs/fullchain.pem";
+      sslCertificateKey = "/var/lib/nginx-certs/key.pem";
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:6167";
+
+        extraConfig = ''
+          proxy_buffering off;
+          client_max_body_size 20m;
+          proxy_read_timeout 600s;
+          proxy_send_timeout 600s;
+        '';
+      };
+    };
   };
 
   # Порт 80 не нужен.
   networking.firewall.allowedTCPPorts = [
     443
-    5222
   ];
 }
