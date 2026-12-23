@@ -6,10 +6,12 @@
     };
     # generateKey = true;
     defaultSopsFormat = "yaml";
-    secrets = {
-      #After use config.sops.test-secret.path for password
-      test-secret = { };
-    };
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    # secrets = {
+    #   #After use config.sops.test-secret.path for password
+    #   # test-secret = { };
+    #   beget = { };
+    # };
   };
   environment.systemPackages = with pkgs; [
     sops

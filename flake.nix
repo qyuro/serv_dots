@@ -22,6 +22,10 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    continuwuity = {
+      url = "git+https://forgejo.ellis.link/continuwuation/continuwuity";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -32,6 +36,7 @@
       nixvim,
       home-manager,
       sops-nix,
+      continuwuity,
       ...
     }@inputs:
 
