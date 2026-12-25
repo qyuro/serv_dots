@@ -15,4 +15,9 @@
     };
     openFirewall = false;
   };
+
+  networking.firewall = {
+    enable = true;
+    interfaces."enp4s0".allowedTCPPorts = [ 22 ];
+  };
 }

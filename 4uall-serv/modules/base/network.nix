@@ -3,8 +3,8 @@
 
   networking.networkmanager.enable = true;
 
-  networking.firewall = {
-    enable = true;
-    interfaces."enp4s0".allowedTCPPorts = [ 22 ];
-  };
+  # networking.firewall = {
+  #   enable = true;
+  #   interfaces."enp4s0".allowedTCPPorts = [ 22 ];
+  # };
 }
