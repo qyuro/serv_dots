@@ -49,6 +49,30 @@
           proxy_send_timeout 600s;
         '';
       };
+      locations."^~ /_matrix/client/unstable/org.matrix.msc4108/rendezvous" = {
+        proxyPass = "http://127.0.0.1:6167";
+
+        extraConfig = ''
+          gzip off;
+          proxy_cache off;
+        '';
+      };
+      locations."^~ /_matrix/client/unstable/io.element.msc4388/rendezvous" = {
+        proxyPass = "http://127.0.0.1:6167";
+
+        extraConfig = ''
+          gzip off;
+          proxy_cache off;
+        '';
+      };
+      locations."^~ /_tuwunel/" = {
+        proxyPass = "http://127.0.0.1:6167";
+
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_read_timeout 30s;
+        '';
+      };
     };
     virtualHosts."livekit.matrix.4uall.ru" = {
       onlySSL = true;

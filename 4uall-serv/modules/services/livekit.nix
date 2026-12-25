@@ -13,6 +13,12 @@ in
     settings = {
       port = 7880;
 
+      webhook = {
+        api_key = "1bb7fb1b1e3f7c5f7bff";
+        urls = [
+          "https://matrix.4uall.ru/_tuwunel/livekit/webhook"
+        ];
+      };
       rtc = {
         tcp_port = 7881;
         use_external_ip = true;
