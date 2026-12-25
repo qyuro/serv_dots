@@ -12,6 +12,8 @@
     ./tuwunel.nix
     ./i2p.nix
     ./forgejo.nix
+    ./opencloud.nix
+    # ./nextcloud.nix
     # ./caddy.nix
   ];
 }

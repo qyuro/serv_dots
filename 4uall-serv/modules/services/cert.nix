@@ -7,6 +7,7 @@ let
   matrixDomain = "matrix.4uall.ru";
   livekitDomain = "livekit.matrix.4uall.ru";
   gitDomain = "git.4uall.ru";
+  cloudDomain = "cloud.4uall.ru";
 
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
@@ -107,6 +108,7 @@ in
         -d ${matrixDomain} \
         -d ${livekitDomain} \
         -d ${gitDomain} \
+        -d ${cloudDomain} \
         --force-cert-domains \
         --accept-tos \
         --tls \

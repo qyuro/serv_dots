@@ -120,6 +120,30 @@
         '';
       };
     };
+    virtualHosts."cloud.4uall.ru" = {
+      onlySSL = true;
+
+      sslCertificate = "/var/lib/nginx-certs/fullchain.pem";
+      sslCertificateKey = "/var/lib/nginx-certs/key.pem";
+
+      extraConfig = ''
+        client_max_body_size 0;
+
+        add_header Strict-Transport-Security "max-age=31536000" always;
+      '';
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:9200";
+        proxyWebsockets = true;
+
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_request_buffering off;
+
+          proxy_read_timeout 36000s;
+          proxy_send_timeout 36000s;
+        '';
+      };
+    };
   };
 
   # Порт 80 не нужен.
