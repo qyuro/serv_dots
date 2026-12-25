@@ -98,6 +98,28 @@
         '';
       };
     };
+    virtualHosts."git.4uall.ru" = {
+      onlySSL = true;
+
+      sslCertificate = "/var/lib/nginx-certs/fullchain.pem";
+      sslCertificateKey = "/var/lib/nginx-certs/key.pem";
+
+      extraConfig = ''
+        merge_slashes off;
+      '';
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:3000";
+        proxyWebsockets = true;
+
+        extraConfig = ''
+          client_max_body_size 512m;
+
+          proxy_read_timeout 600s;
+          proxy_send_timeout 600s;
+        '';
+      };
+    };
   };
 
   # Порт 80 не нужен.

@@ -6,6 +6,7 @@ let
 
   matrixDomain = "matrix.4uall.ru";
   livekitDomain = "livekit.matrix.4uall.ru";
+  gitDomain = "git.4uall.ru";
 
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
@@ -102,9 +103,10 @@ in
       ${pkgs.lego}/bin/lego run \
         --path ${legoDir} \
         --email ${email} \
-        --domains ${domain} \
-        --domains ${matrixDomain} \
-        --domains ${livekitDomain} \
+        -d ${domain} \
+        -d ${matrixDomain} \
+        -d ${livekitDomain} \
+        -d ${gitDomain} \
         --force-cert-domains \
         --accept-tos \
         --tls \
