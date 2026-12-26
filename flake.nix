@@ -26,6 +26,8 @@
       url = "git+https://forgejo.ellis.link/continuwuation/continuwuity";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs =
@@ -37,6 +39,7 @@
       home-manager,
       sops-nix,
       continuwuity,
+      nix-cachyos-kernel,
       ...
     }@inputs:
 
@@ -73,9 +76,13 @@
         modules = [
           {
             nixpkgs.config.allowUnfree = true;
+            nixpkgs.overlays = [
+              nix-cachyos-kernel.overlays.default
+            ];
           }
 
           ./4uall-serv/configuration.nix
+
           sops-nix.nixosModules.sops
           home-manager.nixosModules.home-manager
           {
