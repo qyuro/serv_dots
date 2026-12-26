@@ -8,6 +8,7 @@ let
   livekitDomain = "livekit.matrix.4uall.ru";
   gitDomain = "git.4uall.ru";
   cloudDomain = "cloud.4uall.ru";
+  mediaDomain = "media.4uall.ru";
 
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
@@ -109,6 +110,7 @@ in
         -d ${livekitDomain} \
         -d ${gitDomain} \
         -d ${cloudDomain} \
+        -d ${mediaDomain} \
         --force-cert-domains \
         --accept-tos \
         --tls \

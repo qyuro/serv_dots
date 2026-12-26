@@ -7,5 +7,7 @@
     htop
     ripgrep
     jq
+    tcpdump
+    yazi
   ];
 }

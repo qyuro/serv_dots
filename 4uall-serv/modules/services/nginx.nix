@@ -144,6 +144,38 @@
         '';
       };
     };
+    virtualHosts."media.4uall.ru" = {
+      onlySSL = true;
+
+      sslCertificate = "/var/lib/nginx-certs/fullchain.pem";
+      sslCertificateKey = "/var/lib/nginx-certs/key.pem";
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:8096";
+
+        extraConfig = ''
+          # Отключаем буферизацию для потокового видео
+          proxy_buffering off;
+          proxy_request_buffering off;
+
+          # Разрешаем загрузку файлов и субтитров
+          client_max_body_size 100m;
+
+          # Таймауты для длительного воспроизведения
+          proxy_read_timeout 3600s;
+          proxy_send_timeout 3600s;
+        '';
+      };
+      locations."/socket" = {
+        proxyPass = "http://127.0.0.1:8096";
+        proxyWebsockets = true;
+
+        extraConfig = ''
+          proxy_read_timeout 3600s;
+          proxy_send_timeout 3600s;
+        '';
+      };
+    };
   };
 
   # Порт 80 не нужен.

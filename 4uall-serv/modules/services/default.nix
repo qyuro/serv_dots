@@ -13,6 +13,7 @@
     ./i2p.nix
     ./forgejo.nix
     ./opencloud.nix
+    ./jellyfin.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];
