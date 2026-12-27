@@ -97,6 +97,36 @@
     ];
   };
 
+  fileSystems."/srv/media" = {
+    device = "/dev/disk/by-uuid/4290aeb9-1f8e-47e8-a16f-f90761acdc55";
+    fsType = "btrfs";
+    options = [
+      "subvol=@media"
+      "noatime"
+      "compress=zstd:3"
+    ];
+  };
+
+  fileSystems."/srv/torrents" = {
+    device = "/dev/disk/by-uuid/4290aeb9-1f8e-47e8-a16f-f90761acdc55";
+    fsType = "btrfs";
+    options = [
+      "subvol=@torrents"
+      "noatime"
+      "compress=zstd:3"
+    ];
+  };
+
+  fileSystems."/srv/opencloud" = {
+    device = "/dev/disk/by-uuid/4290aeb9-1f8e-47e8-a16f-f90761acdc55";
+    fsType = "btrfs";
+    options = [
+      "subvol=@opencloud"
+      "noatime"
+      "compress=zstd:3"
+    ];
+  };
+
   # swapDevices =
   #   [ { device = "/dev/disk/by-uuid/2938bc16-3566-4094-aa39-990f2d5b50b8"; }
   #   ];

@@ -20,6 +20,7 @@
     };
   };
 
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4444 ];
   networking.firewall.allowedTCPPorts = [ 23145 ];
   networking.firewall.allowedUDPPorts = [ 23145 ];
 }

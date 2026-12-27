@@ -8,6 +8,8 @@
     ripgrep
     jq
     tcpdump
+    dig
+    smartmontools
     yazi
   ];
 }

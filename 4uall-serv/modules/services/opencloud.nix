@@ -10,7 +10,7 @@
     address = "127.0.0.1";
     port = 9200;
 
-    stateDir = "/var/lib/opencloud";
+    stateDir = "/srv/opencloud";
 
     environment = {
       PROXY_TLS = "false";

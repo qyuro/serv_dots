@@ -14,6 +14,8 @@
     ./forgejo.nix
     ./opencloud.nix
     ./jellyfin.nix
+    ./qbittorrent.nix
+    ./navidrome.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];

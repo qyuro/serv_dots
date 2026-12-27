@@ -9,20 +9,31 @@ let
   gitDomain = "git.4uall.ru";
   cloudDomain = "cloud.4uall.ru";
   mediaDomain = "media.4uall.ru";
+  musicDomain = "music.4uall.ru";
 
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
 
   nginxGroup = config.services.nginx.group;
+  systemctl = "${pkgs.systemd}/bin/systemctl";
 
-  # Перед получением сертификата освобождаем порт 443.
+  # Освобождаем TCP 443 для TLS-ALPN-01.
   preHook = pkgs.writeShellScript "lego-pre-hook" ''
     set -eu
 
-    ${pkgs.systemd}/bin/systemctl stop nginx.service
+    # Останавливаем публичный reverse proxy.
+    ${systemctl} stop nginx.service
+
+    # Отключаем Tailscale Serve, который тоже использует 443.
+    if ! ${systemctl} stop tailscaled.service; then
+      # Если Tailscale не удалось остановить,
+      # возвращаем Nginx и прекращаем операцию.
+      ${systemctl} start nginx.service || true
+      exit 1
+    fi
   '';
 
-  # После успешного получения сертификата копируем его.
+  # Устанавливаем сертификат после успешного получения.
   deployHook = pkgs.writeShellScript "lego-deploy-hook" ''
     set -eu
 
@@ -53,16 +64,23 @@ let
       "$key" \
       ${certDir}/key.pem
 
-    # Prosody должен перечитать сертификат.
-    ${pkgs.systemd}/bin/systemctl restart prosody.service
+    # Prosody перечитывает новый сертификат.
+    ${systemctl} restart prosody.service
   '';
 
-  # Выполняется после попытки обновления,
-  # в том числе если выпуск сертификата завершился ошибкой.
+  # Возвращаем службы даже при ошибке выпуска сертификата.
   postHook = pkgs.writeShellScript "lego-post-hook" ''
-    set -eu
+    set -u
 
-    ${pkgs.systemd}/bin/systemctl start nginx.service
+    status=0
+
+    # Сначала восстанавливаем Tailscale.
+    ${systemctl} start tailscaled.service || status=1
+
+    # Затем восстанавливаем Nginx.
+    ${systemctl} start nginx.service || status=1
+
+    exit "$status"
   '';
 
 in
@@ -71,7 +89,7 @@ in
     pkgs.lego
   ];
 
-  # Даём Prosody доступ к сертификату и приватному ключу.
+  # Даём Prosody доступ к сертификату.
   users.users.prosody.extraGroups = [
     nginxGroup
   ];
@@ -95,8 +113,6 @@ in
 
     serviceConfig = {
       Type = "oneshot";
-
-      # Постоянное хранилище аккаунта ACME и сертификатов.
       StateDirectory = "lego";
       StateDirectoryMode = "0700";
     };
@@ -111,16 +127,18 @@ in
         -d ${gitDomain} \
         -d ${cloudDomain} \
         -d ${mediaDomain} \
+        -d ${musicDomain} \
         --force-cert-domains \
         --accept-tos \
         --tls \
+        --tls.address 192.168.0.138:443 \
         --pre-hook ${preHook} \
         --deploy-hook ${deployHook} \
         --post-hook ${postHook}
     '';
   };
 
-  # Ежедневно проверяем, требуется ли обновление.
+  # Ежедневная проверка необходимости продления.
   systemd.timers.lego-acme = {
     wantedBy = [
       "timers.target"
