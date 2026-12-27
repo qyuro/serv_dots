@@ -28,4 +28,8 @@
   environment.systemPackages = [
     pkgs.opencloud
   ];
+  systemd.services.opencloud = {
+    bindsTo = [ "srv-opencloud.mount" ];
+    after = [ "srv-opencloud.mount" ];
+  };
 }
