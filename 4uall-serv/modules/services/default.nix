@@ -17,6 +17,7 @@
     ./qbittorrent.nix
     ./navidrome.nix
     ./uptime-kuma.nix
+    ./beszel.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];
