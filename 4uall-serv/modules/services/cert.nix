@@ -21,16 +21,7 @@ let
   preHook = pkgs.writeShellScript "lego-pre-hook" ''
     set -eu
 
-    # Останавливаем публичный reverse proxy.
     ${systemctl} stop nginx.service
-
-    # Отключаем Tailscale Serve, который тоже использует 443.
-    if ! ${systemctl} stop tailscaled.service; then
-      # Если Tailscale не удалось остановить,
-      # возвращаем Nginx и прекращаем операцию.
-      ${systemctl} start nginx.service || true
-      exit 1
-    fi
   '';
 
   # Устанавливаем сертификат после успешного получения.
@@ -74,10 +65,6 @@ let
 
     status=0
 
-    # Сначала восстанавливаем Tailscale.
-    ${systemctl} start tailscaled.service || status=1
-
-    # Затем восстанавливаем Nginx.
     ${systemctl} start nginx.service || status=1
 
     exit "$status"

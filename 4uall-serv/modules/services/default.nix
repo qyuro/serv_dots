@@ -16,6 +16,7 @@
     ./jellyfin.nix
     ./qbittorrent.nix
     ./navidrome.nix
+    ./uptime-kuma.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];
