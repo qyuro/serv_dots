@@ -10,6 +10,7 @@ let
   cloudDomain = "cloud.4uall.ru";
   mediaDomain = "media.4uall.ru";
   musicDomain = "music.4uall.ru";
+  photoDomain = "photo.4uall.ru";
 
   certDir = "/var/lib/nginx-certs";
   legoDir = "/var/lib/lego";
@@ -21,6 +22,7 @@ let
   preHook = pkgs.writeShellScript "lego-pre-hook" ''
     set -eu
 
+    ${systemctl} stop tailscaled.service
     ${systemctl} stop nginx.service
   '';
 
@@ -65,6 +67,7 @@ let
 
     status=0
 
+    ${systemctl} start tailscaled.services || status=1
     ${systemctl} start nginx.service || status=1
 
     exit "$status"
@@ -115,6 +118,7 @@ in
         -d ${cloudDomain} \
         -d ${mediaDomain} \
         -d ${musicDomain} \
+        -d ${photoDomain} \
         --force-cert-domains \
         --accept-tos \
         --tls \

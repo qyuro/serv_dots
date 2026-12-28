@@ -18,6 +18,7 @@
     ./navidrome.nix
     ./uptime-kuma.nix
     ./beszel.nix
+    ./immich.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];
