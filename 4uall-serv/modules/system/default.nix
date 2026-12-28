@@ -1,5 +1,6 @@
 {
   imports = [
+    ./btrfs.nix
     ./zram.nix
     ./oom.nix
     ./boot.nix
