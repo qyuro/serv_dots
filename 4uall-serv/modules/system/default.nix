@@ -6,6 +6,7 @@
     ./boot.nix
     ./services.nix
     ./media.nix
+    ./hysteria.nix
     # ./dist-build.nix
   ];
 }

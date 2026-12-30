@@ -19,6 +19,8 @@
     ./uptime-kuma.nix
     ./beszel.nix
     ./immich.nix
+    ./lidarr.nix
+    ./prowlarr.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];

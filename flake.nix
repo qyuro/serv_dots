@@ -8,15 +8,15 @@
     # Unstable packages
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # home-manager = {
+    #   url = "github:nix-community/home-manager/release-26.11";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    #
+    # nixvim = {
+    #   url = "github:nix-community/nixvim";
+    #   # inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -35,8 +35,8 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
-      nixvim,
-      home-manager,
+      # nixvim,
+      # home-manager,
       sops-nix,
       continuwuity,
       nix-cachyos-kernel,
@@ -84,35 +84,25 @@
           ./4uall-serv/configuration.nix
 
           sops-nix.nixosModules.sops
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.sharedModules = [
-              nixvim.homeModules.nixvim
-            ];
-
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-
-            home-manager.extraSpecialArgs = {
-              inherit
-                inputs
-                stable
-                unstable
-                system
-                ;
-            };
-
-            home-manager.users.pidor = import ./4uall-serv/modules/home/default.nix;
-            #{
-            #              imports = [./4uall-serv/modules/home/default.nix];
-            #	       home = {
-            #            username = "pidor";
-            #             homeDirectory = "/home/pidor";
-            #              stateVersion="26.11";
-            #              };
-            #              programs.home-manager.enable = true;
-            #            };
-          }
+          # home-manager.nixosModules.home-manager
+          # {
+          #   home-manager.sharedModules = [
+          #     nixvim.homeModules.nixvim
+          #   ];
+          #
+          #   home-manager.useGlobalPkgs = true;
+          #   home-manager.useUserPackages = true;
+          #
+          #   home-manager.extraSpecialArgs = {
+          #     inherit
+          #       inputs
+          #       stable
+          #       unstable
+          #       system
+          #       ;
+          #   };
+          #
+          #   home-manager.users.pidor = import ./4uall-serv/modules/home/default.nix;
         ];
       };
     };
