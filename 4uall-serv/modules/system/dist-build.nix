@@ -9,7 +9,7 @@
 
   nix.buildMachines = [
     {
-      hostName = "nixos.tailbda15c.ts.net";
+      hostName = "nixos.hyena-perch.ts.net";
 
       sshUser = "hxteher";
       sshKey = "/root/.ssh/nix-builder";

@@ -7,6 +7,6 @@
     ./services.nix
     ./media.nix
     ./hysteria.nix
-    # ./dist-build.nix
+    ./dist-build.nix
   ];
 }

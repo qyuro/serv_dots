@@ -1,6 +1,9 @@
+{unstable,...}:
 {
   services.prowlarr = {
     enable = true;
+
+    package = unstable.prowlarr;
 
     openFirewall = false;
 

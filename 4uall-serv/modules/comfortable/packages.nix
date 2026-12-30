@@ -11,5 +11,6 @@
     dig
     smartmontools
     yazi
-  ];
+    neovim  
+];
 }
