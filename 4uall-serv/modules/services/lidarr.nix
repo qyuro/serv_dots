@@ -1,7 +1,9 @@
+{ unstable, ... }:
 {
   services.lidarr = {
     enable = true;
     user = "lidarr";
+    package = unstable.lidarr;
     openFirewall = false;
     settings = {
       server = {

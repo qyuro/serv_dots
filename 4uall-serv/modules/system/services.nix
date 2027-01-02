@@ -5,5 +5,8 @@
       interval = "weekly";
     };
     irqbalance.enable = true;
+    resolved = {
+      enable = true;
+    };
   };
 }

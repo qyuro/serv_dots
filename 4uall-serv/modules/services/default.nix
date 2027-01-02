@@ -21,6 +21,7 @@
     ./immich.nix
     ./lidarr.nix
     ./prowlarr.nix
+    ./home-assistant.nix
     # ./nextcloud.nix
     # ./caddy.nix
   ];
